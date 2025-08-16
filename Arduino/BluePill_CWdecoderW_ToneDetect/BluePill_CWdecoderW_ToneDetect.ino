@@ -79,10 +79,16 @@ bool Test = false;//  true;//  //Controls Serial port printing in the decode cha
    Goertzel stuff
 */
 #define FLOATING float
-
+//#define DEFAULT_FREQ
+#if defined(DEFAULT_FREQ)
 #define TARGET_FREQUENCYC  749.5 //Hz
 #define TARGET_FREQUENCYL  734.0 //Hz
 #define TARGET_FREQUENCYH  766.0 //Hz
+#else
+#define TARGET_FREQUENCYC  650.0 //Hz
+#define TARGET_FREQUENCYL  ((TARGET_FREQUENCYC)-16.0) //Hz
+#define TARGET_FREQUENCYH  ((TARGET_FREQUENCYC)+16.0) //Hz
+#endif
 #define CYCLE_CNT 6.0 // Number of Cycles to Sample per loop
 float SAMPLING_RATE = 10850.0;// 10750.0;// 10520.0;//10126.5 ;//10520.0;//21900.0;//22000.0;//22800.0;//21750.0;//21990.0;
 int CurCnt = 0;
