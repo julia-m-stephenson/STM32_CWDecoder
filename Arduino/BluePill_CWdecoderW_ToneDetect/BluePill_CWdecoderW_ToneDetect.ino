@@ -73,7 +73,7 @@ MCUFRIEND_kbv tft;
 #define LED_BUILTIN PC13  //Blue Pill Pin
 #define MicPin PB1
 #endif
-bool TonPltFlg =  true;// false;//used to control Arduino plotting (via) the USB serial port; To enable, don't modify here, but modify in the sketch
+bool TonPltFlg =  false;//true;// used to control Arduino plotting (via) the USB serial port; To enable, don't modify here, but modify in the sketch
 bool Test = false;//  true;//  //Controls Serial port printing in the decode character process; To Enable/Disable, modify here
 /*
    Goertzel stuff
@@ -1039,17 +1039,20 @@ void Timer_ISR(void) {
     LEDRED = 0;
     LEDBLUE = 0;
     if (magC > 100000) { //Excessive Tone Amplitude
-      LEDGREEN = 120;
-      LEDRED = 120;
-      LEDBLUE = 120;
+      LEDGREEN = 60;//120; // 120 is too painful
+      LEDRED = 60;//120;
+      LEDBLUE = 60;//120;
+	  //Serial.print("Excessive \t");
     }//End Excessive Tone Amplitude
     else { // modulated light tests
-      LightLvl = (byte)(256 * (magC / 100000));
+      //LightLvl = (byte)(256 * (magC / 100000));
+      LightLvl = (byte)(128 * (magC / 100000));// 256 is too painful
       //Serial.println(LightLvl);
       if (magC < 1500) { // Just detectable Tone
         LEDGREEN = LightLvl;
         LEDRED = LightLvl;
         LEDBLUE = LightLvl;
+		//Serial.print("Just detectable Tone \t");
       }//End Just detectable Tone
       else { //Freq Dependant Lighting
         magC2 = magC;//1.02*magC;
