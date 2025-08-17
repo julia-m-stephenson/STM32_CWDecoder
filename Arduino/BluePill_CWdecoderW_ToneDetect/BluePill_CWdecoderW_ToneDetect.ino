@@ -8,7 +8,7 @@
          https://github.com/adafruit/Adafruit-GFX-Library
          https://github.com/adafruit/Touch-Screen-Library
 */
-char RevDate[9] = "20230124";
+char RevDate[9] = "20250817";
 // MCU Friend TFT Display to STM32F pin connections
 //LCD        pin |D7 |D6 |D5 |D4 |D3 |D2 |D1 |D0 | |RD  |WR |RS |CS |RST | |SD_SS|SD_DI|SD_DO|SD_SCK|
 //Blue Pill  pin |PA7|PA6|PA5|PA4|PA3|PA2|PA1|PA0| |PB0 |PB6|PB7|PB8|PB9 | |PA15 |PB5  |PB4  |PB3   | **ALT-SPI1**
@@ -1175,7 +1175,7 @@ void setup() {
   start = 0;
   WrdStrt = millis();
 //  Serial.print("Starting...");
-  sprintf( Title, "             KW4KD (%s)           ", RevDate );
+  sprintf( Title, "            2E0XJI (%s)           ", RevDate );
 //  if (scrnHeight == 320) { //we are using a 3.5 inch screen
 //    sprintf( Title, "             KW4KD (%s)           ", RevDate );
 //    
